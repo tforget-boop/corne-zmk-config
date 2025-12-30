@@ -14,16 +14,16 @@
 
                 default_layer {
 // -----------------------------------------------------------------------------------------
-// Hands Down Neu Layout with Home Row Mods
+// Hands Down Neu Layout
 // |  TAB |  W  |  F  |  M  |  P  |  V  |   |  /  |  .  |  Q  |  "  |  Z  | BSPC |
 // | ESC  |  R  |  S  |  N  |  T  |  G  |   |  ,  |  A  |  E  |  I  |  H  |  '   |
 // | SHFT |  X  |  C  |  L  |  D  |  B  |   |  -  |  U  |  O  |  Y  |  K  |  J   |
 //                    | GUI | LWR | SPC |   | ENT | RSE | ALT |
                         bindings = <
-   &kp TAB   &kp W       &kp F       &kp M       &kp P        &kp V           &kp FSLH    &kp DOT     &kp Q       &kp DQT      &kp Z    &kp BSPC
-   &kp ESC   &kp R       &kp S       &kp N       &kp T        &kp G           &kp COMMA   &kp A       &kp E       &kp I        &kp H    &kp SQT
-   &kp LSHFT &kp X       &kp C       &kp L       &kp D        &kp B           &kp MINUS   &kp U       &kp O       &kp Y        &kp K    &kp J
-                                     &kp LGUI    &mo 1        &kp SPACE       &kp RET     &mo 2       &kp RALT
+   &kp TAB   &kp W  &kp F  &kp M        &kp P       &kp V           &kp FSLH    &kp DOT  &kp Q  &kp DQT  &kp Z  &kp BSPC
+   &kp ESC   &kp R  &kp S  &lt 3 N      &lt 4 T     &lt 5 G         &kp COMMA   &kp A    &kp E  &kp I    &kp H  &kp SQT
+   &kp LSHFT &kp X  &kp C  &kp L        &lt 6 D     &kp B           &kp MINUS   &kp U    &kp O  &kp Y    &kp K  &kp J
+                           &kp LGUI     &mo 1       &kp SPACE       &kp RET     &mo 2    &kp RALT
                         >;
                 };
                 
@@ -35,10 +35,10 @@
 // | SHFT |  _  |  +  |  {  |  [  |  ~  |   |  |  |  ]  |  }  |  =  |  ;  |  :   |
 //                    | GUI |     | SPC |   | ENT |     | ALT |
                         bindings = <
-   &kp GRAVE &kp N1    &kp N2    &kp N3    &kp N4   &kp N5        &kp N6   &kp N7   &kp N8    &kp N9    &kp N0    &kp DEL
+   &kp GRAVE &kp N1    &kp N2    &kp N3    &kp N4   &kp N5        &kp N6    &kp N7   &kp N8    &kp N9    &kp N0    &kp DEL
    &kp LCTRL &kp EXCL  &kp AT    &kp HASH  &kp DLLR &kp PRCNT     &kp CARET &kp AMPS &kp STAR  &kp LPAR  &kp RPAR  &kp BSLH
-   &kp LSHFT &kp UNDER &kp PLUS  &kp LBRC  &kp LBKT &kp TILDE     &kp PIPE &kp RBKT &kp RBRC  &kp EQUAL &kp SEMI  &kp COLON
-                                  &kp LGUI  &trans   &kp SPACE     &kp RET  &trans   &kp RALT
+   &kp LSHFT &kp UNDER &kp PLUS  &kp LBRC  &kp LBKT &kp TILDE     &kp PIPE  &kp RBKT &kp RBRC  &kp EQUAL &kp SEMI  &kp COLON
+                                  &kp LGUI  &trans   &kp SPACE     &kp RET   &trans   &kp RALT
                         >;
                 };
 
@@ -56,45 +56,65 @@
                                         &kp LGUI     &trans       &kp SPACE       &kp RET   &trans    &kp RALT
                         >;
                 };
-        };
-        
-        behaviors {
-                hm: homerow_mods {
-                        compatible = "zmk,behavior-hold-tap";
-                        label = "HOMEROW_MODS";
-                        #binding-cells = <2>;
-                        tapping-term-ms = <200>;
-                        quick-tap-ms = <0>;
-                        flavor = "tap-preferred";
-                        bindings = <&kp>, <&kp>;
-                };
-        };
 
-        combos {
-                compatible = "zmk,combos";
-                
-                combo_copy {
-                        timeout-ms = <100>;
-                        key-positions = <15 31>;  // N + A
-                        bindings = <&kp LC(C)>;
+                n_layer {
+// -----------------------------------------------------------------------------------------
+// N Layer - Hold N, press A for Ctrl+C
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+// |      |     |     |     |     |     |   |     | C+C |     |     |     |      |
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+//                    |     |     |     |   |     |     |     |
+                        bindings = <
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &kp LC(C)  &trans &trans &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+                        &trans &trans &trans       &trans     &trans     &trans
+                        >;
                 };
-                
-                combo_paste {
-                        timeout-ms = <100>;
-                        key-positions = <16 32>;  // T + E
-                        bindings = <&kp LC(V)>;
+
+                t_layer {
+// -----------------------------------------------------------------------------------------
+// T Layer - Hold T, press E for Ctrl+V
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+// |      |     |     |     |     |     |   |     |     | C+V |     |     |      |
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+//                    |     |     |     |   |     |     |     |
+                        bindings = <
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &kp LC(V) &trans &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+                        &trans &trans &trans       &trans     &trans     &trans
+                        >;
                 };
-                
-                combo_save {
-                        timeout-ms = <100>;
-                        key-positions = <17 31>;  // G + A
-                        bindings = <&kp LC(S)>;
+
+                g_layer {
+// -----------------------------------------------------------------------------------------
+// G Layer - Hold G, press A for Ctrl+S
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+// |      |     |     |     |     |     |   |     | C+S |     |     |     |      |
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+//                    |     |     |     |   |     |     |     |
+                        bindings = <
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &kp LC(S)  &trans &trans &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+                        &trans &trans &trans       &trans     &trans     &trans
+                        >;
                 };
-                
-                combo_ctrl_e {
-                        timeout-ms = <100>;
-                        key-positions = <22 33>;  // D + I
-                        bindings = <&kp LC(E)>;
+
+                d_layer {
+// -----------------------------------------------------------------------------------------
+// D Layer - Hold D, press I for Ctrl+E
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+// |      |     |     |     |     |     |   |     |     |     | C+E |     |      |
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+//                    |     |     |     |   |     |     |     |
+                        bindings = <
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &kp LC(E) &trans &trans
+   &trans &trans &trans &trans &trans &trans       &trans     &trans     &trans &trans &trans &trans
+                        &trans &trans &trans       &trans     &trans     &trans
+                        >;
                 };
         };
 };
