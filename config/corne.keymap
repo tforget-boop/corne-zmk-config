@@ -21,7 +21,7 @@
 //                    | GUI | LWR | SPC |   | ENT | RSE | ALT |
                         bindings = <
    &kp TAB   &kp W       &kp F       &kp M       &kp P        &kp V           &kp FSLH    &kp DOT     &kp Q       &kp DQT      &kp Z    &kp BSPC
-   &kp ESC   &hm LGUI R  &hm LALT S  &hm LCTRL N &hm LSHFT T  &kp G           &kp COMMA   &hm RSHFT A &hm RCTRL E &hm RALT I   &hm RGUI H &kp SQT
+   &kp ESC   &kp R       &kp S       &kp N       &kp T        &kp G           &kp COMMA   &kp A       &kp E       &kp I        &kp H    &kp SQT
    &kp LSHFT &kp X       &kp C       &kp L       &kp D        &kp B           &kp MINUS   &kp U       &kp O       &kp Y        &kp K    &kp J
                                      &kp LGUI    &mo 1        &kp SPACE       &kp RET     &mo 2       &kp RALT
                         >;
@@ -74,25 +74,25 @@
                 compatible = "zmk,combos";
                 
                 combo_copy {
-                        timeout-ms = <50>;
+                        timeout-ms = <100>;
                         key-positions = <15 31>;  // N + A
                         bindings = <&kp LC(C)>;
                 };
                 
                 combo_paste {
-                        timeout-ms = <50>;
+                        timeout-ms = <100>;
                         key-positions = <16 32>;  // T + E
                         bindings = <&kp LC(V)>;
                 };
                 
                 combo_save {
-                        timeout-ms = <50>;
+                        timeout-ms = <100>;
                         key-positions = <17 31>;  // G + A
                         bindings = <&kp LC(S)>;
                 };
                 
                 combo_ctrl_e {
-                        timeout-ms = <50>;
+                        timeout-ms = <100>;
                         key-positions = <22 33>;  // D + I
                         bindings = <&kp LC(E)>;
                 };
