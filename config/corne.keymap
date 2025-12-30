@@ -69,4 +69,32 @@
                         bindings = <&kp>, <&kp>;
                 };
         };
+
+        combos {
+                compatible = "zmk,combos";
+                
+                combo_copy {
+                        timeout-ms = <50>;
+                        key-positions = <15 31>;  // N + A
+                        bindings = <&kp LC(C)>;
+                };
+                
+                combo_paste {
+                        timeout-ms = <50>;
+                        key-positions = <16 32>;  // T + E
+                        bindings = <&kp LC(V)>;
+                };
+                
+                combo_save {
+                        timeout-ms = <50>;
+                        key-positions = <17 31>;  // G + A
+                        bindings = <&kp LC(S)>;
+                };
+                
+                combo_ctrl_e {
+                        timeout-ms = <50>;
+                        key-positions = <22 33>;  // D + I
+                        bindings = <&kp LC(E)>;
+                };
+        };
 };
